@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Personal GitHub Pages website for Min Joon Lee." />
+  <title>Min Joon Lee | Seoul National University</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f1e8;
+      --bg-alt: #efe6d6;
+      --surface: rgba(255, 255, 255, 0.74);
+      --surface-strong: #fffaf2;
+      --text: #1f1c18;
+      --muted: #5f584f;
+      --accent: #8b4f2c;
+      --accent-strong: #5a331c;
+      --line: rgba(89, 71, 54, 0.16);
+      --shadow: 0 20px 60px rgba(65, 44, 26, 0.12);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --max-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(196, 141, 97, 0.2), transparent 32%),
+        radial-gradient(circle at right 20%, rgba(149, 177, 153, 0.18), transparent 24%),
+        linear-gradient(180deg, #faf5ee 0%, var(--bg) 100%);
+      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      line-height: 1.6;
+      text-rendering: optimizeLegibility;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--accent-strong);
+    }
+
+    :focus-visible {
+      outline: 3px solid rgba(139, 79, 44, 0.55);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: -3rem;
+      z-index: 20;
+      padding: 0.75rem 1rem;
+      border-radius: 999px;
+      background: #fff;
+      box-shadow: var(--shadow);
+      transition: top 0.2s ease;
+    }
+
+    .skip-link:focus {
+      top: 1rem;
+    }
+
+    .site-shell {
+      width: min(calc(100% - 2rem), var(--max-width));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(18px);
+      background: rgba(250, 245, 238, 0.78);
+      border-bottom: 1px solid rgba(89, 71, 54, 0.09);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 0;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .brand strong {
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
+    }
+
+    .brand span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .nav-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 3rem;
+      height: 3rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
+
+    .nav-list {
+      display: flex;
+      gap: 0.4rem;
+      align-items: center;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-list a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.6rem;
+      padding: 0.55rem 0.95rem;
+      border-radius: 999px;
+      color: var(--muted);
+      border: 1px solid transparent;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-list a:hover,
+    .nav-list a[aria-current="true"] {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.78);
+      border-color: var(--line);
+      transform: translateY(-1px);
+    }
+
+    main {
+      padding-bottom: 4rem;
+    }
+
+    section {
+      scroll-margin-top: 7rem;
+    }
+
+    .hero {
+      padding: 3.25rem 0 2rem;
+    }
+
+    .hero-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.95fr);
+      gap: 1.5rem;
+      padding: 1.4rem;
+      border: 1px solid var(--line);
+      border-radius: calc(var(--radius-xl) + 8px);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(255, 251, 245, 0.68));
+      box-shadow: var(--shadow);
+      overflow: clip;
+      position: relative;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: auto -12% -40% auto;
+      width: 18rem;
+      height: 18rem;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(139, 79, 44, 0.16), transparent 66%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: Inter, system-ui, sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 0.75rem;
+      height: 0.75rem;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 0 6px rgba(139, 79, 44, 0.12);
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      line-height: 1.08;
+      font-family: "Baskerville", "Iowan Old Style", Georgia, serif;
+      font-weight: 600;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      max-width: 10ch;
+      letter-spacing: -0.03em;
+    }
+
+    .lead {
+      max-width: 60ch;
+      margin: 1.15rem 0 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1.7rem;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 3rem;
+      padding: 0.7rem 1.2rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-family: Inter, system-ui, sans-serif;
+      font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-1px);
+    }
+
+    .button.primary {
+      background: var(--accent-strong);
+      color: #fff;
+      box-shadow: 0 14px 30px rgba(90, 51, 28, 0.2);
+    }
+
+    .button.secondary {
+      background: rgba(255, 255, 255, 0.72);
+      border-color: var(--line);
+      color: var(--text);
+    }
+
+    .hero-side {
+      display: grid;
+      gap: 1rem;
+      align-content: start;
+    }
+
+    .portrait {
+      padding: 0.9rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    .portrait img {
+      aspect-ratio: 4 / 5;
+      width: 100%;
+      object-fit: cover;
+      border-radius: calc(var(--radius-xl) - 10px);
+      filter: saturate(0.95) contrast(1.02);
+    }
+
+    .hero-facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    .fact {
+      padding: 1rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.68);
+    }
+
+    .fact .label {
+      display: block;
+      color: var(--muted);
+      font-family: Inter, system-ui, sans-serif;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.3rem;
+    }
+
+    .fact .value {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .section-block {
+      padding: 1.1rem 0;
+    }
+
+    .section-card {
+      padding: 1.6rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .section-header p {
+      margin: 0;
+      max-width: 60ch;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .grid.two-up {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .project-card,
+    .course-card,
+    .contact-card,
+    .resume-card {
+      padding: 1.2rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.95rem;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--muted);
+      font-family: Inter, system-ui, sans-serif;
+      font-size: 0.85rem;
+    }
+
+    .project-card h3,
+    .course-card h3,
+    .contact-card h3,
+    .resume-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-card p,
+    .course-card p,
+    .contact-card p,
+    .resume-card p,
+    .about-copy p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .resume-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .resume-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      justify-content: flex-end;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 0.7rem;
+      margin-top: 1rem;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.95rem 1rem;
+      border-radius: 1rem;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .contact-link span {
+      color: var(--muted);
+    }
+
+    .site-footer {
+      padding: 1rem 0 2.5rem;
+      color: var(--muted);
+      font-family: Inter, system-ui, sans-serif;
+      font-size: 0.92rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 920px) {
+      .hero-card,
+      .grid.two-up,
+      .resume-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .section-header {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .resume-actions {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .header-inner {
+        position: relative;
+      }
+
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      .site-nav {
+        position: absolute;
+        top: calc(100% + 0.75rem);
+        right: 0;
+        left: 0;
+        padding: 0.85rem;
+        border-radius: 1.2rem;
+        border: 1px solid var(--line);
+        background: rgba(250, 245, 238, 0.96);
+        box-shadow: var(--shadow);
+        display: none;
+      }
+
+      .site-nav[data-open="true"] {
+        display: block;
+      }
+
+      .nav-list {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .nav-list a {
+        justify-content: center;
+      }
+
+      .hero {
+        padding-top: 2rem;
+      }
+
+      .section-card,
+      .hero-card {
+        padding: 1rem;
+      }
+
+      .hero-facts {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="site-shell header-inner">
+      <a class="brand" href="#hero" aria-label="Jump to top of page">
+        <strong>Min Joon Lee</strong>
+        <span>Seoul National University</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        Menu
+      </button>
+
+      <nav id="primary-nav" class="site-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="#hero">Hero</a></li>
+          <li><a href="#about">About Me</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#resume">CV/Resume</a></li>
+          <li><a href="#courses">Courses</a></li>
+          <li><a href="#ai-usage">AI Usage</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="hero" class="hero">
+      <div class="site-shell hero-card reveal">
+        <div>
+          <div class="eyebrow">Personal website</div>
+          <h1>Min Joon Lee</h1>
+          <p class="lead">
+            I am a Naval Architecture & Ocean Engineering student at Seoul National University, deeply interested in autonomous driving algorithms such as SLAM and FSD. I am currently focusing on autonomous ship navigation by combining my major with the AI courses I am taking, and I hope to expand my research beyond maritime vessels to autonomous vehicles in the future.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button primary" href="#projects">View Projects</a>
+            <a class="button secondary" href="assets/cv.pdf">Download CV</a>
+          </div>
+        </div>
+
+        <aside class="hero-side" aria-label="Profile summary">
+          <div class="portrait">
+            <img src="assets/profile.jpg" alt="Portrait of Min Joon Lee" />
+          </div>
+
+          <div class="hero-facts">
+            <div class="fact">
+              <span class="label">Major</span>
+              <span class="value">Naval Architecture & Ocean Engineering</span>
+            </div>
+            <div class="fact">
+              <span class="label">University</span>
+              <span class="value">Seoul National University</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about" class="section-block">
+      <div class="site-shell section-card reveal">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">About Me</div>
+            <h2>Who I am</h2>
+          </div>
+          <p>
+            A short introduction, a few interests, and a clear snapshot of what I am currently focused on.
+          </p>
+        </div>
+
+        <div class="about-copy">
+          <p>
+            I study Naval Architecture & Ocean Engineering at Seoul National University and focus on autonomous ship navigation, where my major and AI coursework overlap. My interests center on autonomous driving algorithms, especially SLAM and FSD, and I want to extend this work from maritime vessels to autonomous vehicles.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section-block">
+      <div class="site-shell section-card reveal">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">Projects</div>
+            <h2>Selected work</h2>
+          </div>
+          <p>
+            Add 2-3 projects here. Each card is ready for a title, summary, and the tools or topics involved.
+          </p>
+        </div>
+
+        <div class="grid two-up">
+          <article class="project-card">
+            <h3>KABOAT 2026</h3>
+            <p>
+              Maritime Autonomous Surface Ships (MASS) Competition.
+            </p>
+            <div class="meta-row">
+              <span class="chip">Autonomous Ships</span>
+              <span class="chip">MASS</span>
+              <span class="chip">Competition</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <h3>Autonomous Navigation Research</h3>
+            <p>
+              Research direction centered on autonomous ship navigation and future expansion toward autonomous vehicles.
+            </p>
+            <div class="meta-row">
+              <span class="chip">SLAM</span>
+              <span class="chip">FSD</span>
+              <span class="chip">AI</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="resume" class="section-block">
+      <div class="site-shell section-card reveal">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">CV / Resume</div>
+            <h2>Documents and overview</h2>
+          </div>
+          <p>
+            Link your current CV here. The file is already wired to the required asset path.
+          </p>
+        </div>
+
+        <div class="resume-layout">
+          <div class="resume-card">
+            <h3>Current CV</h3>
+            <p>
+              A downloadable copy of my current resume is available for quick review.
+            </p>
+          </div>
+
+          <div class="resume-actions">
+            <a class="button primary" href="assets/cv.pdf" download>Download CV</a>
+            <a class="button secondary" href="#contact">Contact Me</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="courses" class="section-block">
+      <div class="site-shell section-card reveal">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">Courses</div>
+            <h2>Courses I plan to take</h2>
+          </div>
+          <p>
+            Coursework aligned with my interests in autonomy, AI, and systems engineering.
+          </p>
+        </div>
+
+        <div class="grid two-up">
+          <article class="course-card">
+            <h3>Algorithm</h3>
+            <p>
+              A core foundation for building efficient and reliable autonomous systems.
+            </p>
+          </article>
+
+          <article class="course-card">
+            <h3>Computer Structures / Basics of Deeplearning</h3>
+            <p>
+              Important for understanding the hardware and system-level constraints behind intelligent machines, while building the AI foundation I need for autonomous systems.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="ai-usage" class="section-block">
+      <div class="site-shell section-card reveal">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">AI Usage</div>
+            <h2>How this page was built</h2>
+          </div>
+          <p>
+            A brief note on the AI tool and the prompt used to create this site.
+          </p>
+        </div>
+
+        <div class="resume-card">
+          <p>
+            <strong>Tool:</strong> OpenAI Codex<br />
+            <strong>Prompt used:</strong> "Build a static personal GitHub Pages website with sections for About Me, Projects, CV, Courses, and Contact."
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section-block">
+      <div class="site-shell section-card reveal">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">Contact</div>
+            <h2>Get in touch</h2>
+          </div>
+          <p>
+            Reach me by email or view my GitHub profile.
+          </p>
+        </div>
+
+        <div class="contact-list">
+          <a class="contact-link" href="mailto:iamdave0804@snu.ac.kr">
+            <strong>Email</strong>
+            <span>iamdave0804@snu.ac.kr</span>
+          </a>
+          <a class="contact-link" href="https://github.com/iamdave0804" target="_blank" rel="noreferrer">
+            <strong>GitHub</strong>
+            <span>github.com/iamdave0804</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-shell site-footer">
+    <p>© <span id="year"></span> Min Joon Lee. Built for GitHub Pages.</p>
+  </footer>
+
+  <script>
+    const navToggle = document.querySelector('.nav-toggle');
+    const siteNav = document.querySelector('.site-nav');
+    const navLinks = Array.from(document.querySelectorAll('.nav-list a'));
+    const sections = Array.from(document.querySelectorAll('main section[id]'));
+    const revealItems = Array.from(document.querySelectorAll('.reveal'));
+    const yearNode = document.getElementById('year');
+
+    yearNode.textContent = new Date().getFullYear();
+
+    navToggle.addEventListener('click', () => {
+      const isOpen = siteNav.dataset.open === 'true';
+      siteNav.dataset.open = String(!isOpen);
+      navToggle.setAttribute('aria-expanded', String(!isOpen));
+    });
+
+    navLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        siteNav.dataset.open = 'false';
+        navToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    const setActiveLink = (id) => {
+      navLinks.forEach((link) => {
+        const active = link.getAttribute('href') === `#${id}`;
+        link.setAttribute('aria-current', active ? 'true' : 'false');
+      });
+    };
+
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveLink(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: '-40% 0px -50% 0px', threshold: 0.05 }
+    );
+
+    sections.forEach((section) => sectionObserver.observe(section));
+
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    revealItems.forEach((item) => revealObserver.observe(item));
+  </script>
+</body>
+</html>
